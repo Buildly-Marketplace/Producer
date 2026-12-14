@@ -2811,3 +2811,128 @@ class ExportFullPackageView(ExportMixin, View):
         return response
 
 
+
+
+# =============================================================================
+# PLACEHOLDER VIEWS
+# These names are referenced by production_ledger/urls.py and templates, but the
+# implementations were removed from this project. Each returns 501 until the real
+# feature is rebuilt. Login is required so the placeholders expose nothing.
+# =============================================================================
+
+class _UnavailableView(LoginRequiredMixin, View):
+    feature_name = 'This feature'
+
+    def get(self, request, *args, **kwargs):
+        return HttpResponse(
+            f'{self.feature_name} is not available yet.',
+            status=501,
+            content_type='text/plain',
+        )
+
+    post = get
+
+
+class AcceptInviteView(_UnavailableView):
+    feature_name = 'Accepting invitations'
+
+
+class GuestPortalView(_UnavailableView):
+    feature_name = 'The guest portal'
+
+
+class UserManagementView(_UnavailableView):
+    feature_name = 'User management'
+
+
+class InviteUserView(_UnavailableView):
+    feature_name = 'Inviting users'
+
+
+class RequestShowJoinView(_UnavailableView):
+    feature_name = 'Requesting to join a show'
+
+
+class ReviewAccessRequestView(_UnavailableView):
+    feature_name = 'Reviewing access requests'
+
+
+class UserAccountActionView(_UnavailableView):
+    feature_name = 'User account actions'
+
+
+class InvitationActionView(_UnavailableView):
+    feature_name = 'Invitation actions'
+
+
+class TranscriptListView(_UnavailableView):
+    feature_name = 'The transcript list'
+
+
+class MediaAssetListView(LoginRequiredMixin, OrganizationMixin, ListView):
+    """List all media assets across episodes."""
+    model = MediaAsset
+    template_name = 'production_ledger/asset_list.html'
+    context_object_name = 'assets'
+
+    def get_queryset(self):
+        return MediaAsset.objects.filter(
+            organization_uuid=self.get_organization_uuid()
+        ).select_related('episode', 'episode__show').order_by('-created_at')
+
+
+class AIToolsView(_UnavailableView):
+    feature_name = 'AI tools'
+
+
+class IntegrationsView(_UnavailableView):
+    feature_name = 'Integrations'
+
+
+class SettingsView(_UnavailableView):
+    feature_name = 'Settings'
+
+
+class CommentListView(_UnavailableView):
+    feature_name = 'Comments'
+
+
+class ManualCommentCreateView(_UnavailableView):
+    feature_name = 'Adding comments'
+
+
+class CommentReplyView(_UnavailableView):
+    feature_name = 'Comment replies'
+
+
+class CommentStatusUpdateView(_UnavailableView):
+    feature_name = 'Comment status updates'
+
+
+class CommentSyncView(_UnavailableView):
+    feature_name = 'Comment sync'
+
+
+class RequestAccessView(View):
+    """Public placeholder; the landing page links here. No login required."""
+
+    def get(self, request, *args, **kwargs):
+        return HttpResponse(
+            'Requesting access is not available yet.',
+            status=501,
+            content_type='text/plain',
+        )
+
+    post = get
+
+
+class FinalizeShowNotesDraftView(_UnavailableView):
+    feature_name = 'Finalizing show notes drafts'
+
+
+class ShowPodcastFeedView(_UnavailableView):
+    feature_name = 'The podcast feed'
+
+
+class YouTubeOAuthCallbackView(_UnavailableView):
+    feature_name = 'The YouTube connection callback'

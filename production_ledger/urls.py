@@ -14,8 +14,11 @@ urlpatterns = [
     # Authentication (namespaced so templates can use production_ledger:login)
     path('auth/login/', auth_views.LoginView.as_view(template_name='registration/login.html'), name='login'),
     path('auth/logout/', auth_views.LogoutView.as_view(), name='logout'),
-    # register replaced with request-access flow
     path('request-access/', views.RequestAccessView.as_view(), name='request_access'),
+    path('show-notes/drafts/<uuid:pk>/edit/', views.ShowNoteDraftEditView.as_view(), name='show_notes_draft_edit'),
+    path('show-notes/drafts/<uuid:pk>/finalize/', views.FinalizeShowNotesDraftView.as_view(), name='show_notes_finalize'),
+    path('shows/<slug:slug>/feed.xml', views.ShowPodcastFeedView.as_view(), name='show_podcast_feed'),
+    path('youtube/oauth/callback/<uuid:pk>/', views.YouTubeOAuthCallbackView.as_view(), name='youtube_oauth_callback'),
     path('invite/<str:token>/', views.AcceptInviteView.as_view(), name='accept_invite'),
 
     # Dashboard
